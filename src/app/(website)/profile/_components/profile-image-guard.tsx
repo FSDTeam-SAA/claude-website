@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { UserProfileApiResponse } from "./user-data-type";
+import { isProfileComplete, UserProfileApiResponse } from "./user-data-type";
 
 const PROFILE_SETTINGS_PATH = "/profile";
 
@@ -56,7 +56,7 @@ export default function ProfileImageGuard({
     // user-profile fetch loading/refreshing হলে অপেক্ষা
     if (isLoading || isFetching || isError) return;
 
-    const isProfileCompleted = data?.data?.user?.isProfileCompleted === true;
+    const isProfileCompleted = isProfileComplete(data?.data?.user);
 
     const isAllowed = ALLOWED_PATHS.some(
       (p) => pathname === p || pathname.startsWith(p + "/"),

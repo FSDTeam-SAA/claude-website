@@ -131,7 +131,11 @@ import { useEffect, useRef, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { toast } from "sonner";
-import { User } from "./user-data-type";
+import {
+  isProfileComplete,
+  User,
+  UserProfileApiResponse,
+} from "./user-data-type";
 import { useRouter } from "next/navigation";
 
 const DEFAULT_PROFILE_IMAGE = "/assets/images/no-user.jpg";
@@ -181,7 +185,27 @@ const ProfilePicture = ({
       toast.success("Profile image updated");
       await queryClient.invalidateQueries({ queryKey: ["user-profile"] });
       onImageUploadSuccess();
-      if (data?.data?.isProfileCompleted && user?.isProfileCompleted !== true) {
+      const updatedUser = data?.data?.user ?? data?.data;
+      const latestProfile = queryClient.getQueryData<UserProfileApiResponse>([
+        "user-profile",
+      ])?.data?.user;
+      const completedUser = isProfileComplete(updatedUser)
+        ? updatedUser
+        : latestProfile;
+      if (isProfileComplete(completedUser)) {
+        queryClient.setQueryData<UserProfileApiResponse>(
+          ["user-profile"],
+          (current) =>
+            current
+              ? {
+                  ...current,
+                  data: {
+                    ...current.data,
+                    user: { ...current.data.user, ...completedUser },
+                  },
+                }
+              : current,
+        );
         router.replace("/");
       }
     },
