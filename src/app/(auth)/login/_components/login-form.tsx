@@ -24,7 +24,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import GoogleLoginButton from "@/components/modals/google-login-button";
 import { useQueryClient } from "@tanstack/react-query";
-import { UserProfileApiResponse } from "@/app/(website)/profile/_components/user-data-type";
+import {
+  isProfileComplete,
+  UserProfileApiResponse,
+} from "@/app/(website)/profile/_components/user-data-type";
 
 const formSchema = z.object({
   email: z.string().email({
@@ -131,7 +134,7 @@ const LoginForm = () => {
         currentSession.user.role === "player" ||
         currentSession.user.role === "gk";
       const destination =
-        requiresProfileCompletion && !profileData.data.user.isProfileCompleted
+        requiresProfileCompletion && !isProfileComplete(profileData.data.user)
           ? "/profile"
           : "/";
 
