@@ -86,3 +86,48 @@ export interface User {
 
   __v: number;
 }
+
+export function isProfileComplete(user?: Partial<User> | null): boolean {
+  if (!user) return false;
+
+  const hasMinimumLength = (value?: string | null, minimum = 1) =>
+    typeof value === "string" && value.trim().length >= minimum;
+
+  const hasRequiredProfileFields =
+    hasMinimumLength(user.firstName, 2) &&
+    hasMinimumLength(user.lastName, 2) &&
+    hasMinimumLength(user.jerseyNumber) &&
+    hasMinimumLength(user.email, 2) &&
+    hasMinimumLength(user.hight, 2) &&
+    hasMinimumLength(user.weight, 2) &&
+    hasMinimumLength(user.citizenship, 2) &&
+    hasMinimumLength(user.nationality, 2) &&
+    hasMinimumLength(user.currentClub, 2) &&
+    typeof user.dob === "string" &&
+    !Number.isNaN(Date.parse(user.dob)) &&
+    hasMinimumLength(user.birthdayPlace, 2) &&
+    hasMinimumLength(user.gender) &&
+    hasMinimumLength(user.league) &&
+    hasMinimumLength(user.category) &&
+    Array.isArray(user.position) &&
+    user.position.length >= 1 &&
+    user.position.length <= 2 &&
+    hasMinimumLength(user.profileImage);
+
+  if (!hasRequiredProfileFields) return false;
+
+  if (user.inSchoolOrCollege) {
+    if (!hasMinimumLength(user.institute)) return false;
+
+    if (
+      ["high school", "college / university"].includes(
+        user.institute?.toLowerCase() ?? "",
+      ) &&
+      !hasMinimumLength(user.gpa)
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
