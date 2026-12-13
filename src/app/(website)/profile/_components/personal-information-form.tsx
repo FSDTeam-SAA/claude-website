@@ -398,7 +398,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
       <div className="pt-6">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="firstName"
@@ -409,7 +409,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter your first name"
                         {...field}
                       />
@@ -428,7 +428,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter your last name"
                         {...field}
                       />
@@ -481,7 +481,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Nationality"
                         {...field}
                       />
@@ -500,7 +500,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Jersey Number"
                         {...field}
                       />
@@ -621,7 +621,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     <FormControl>
                       <Input
                         disabled
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="alma.lawson@example.com"
                         {...field}
                       />
@@ -632,7 +632,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="hight"
@@ -648,7 +648,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter hight"
                         {...field}
                       />
@@ -667,7 +667,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter weight"
                         {...field}
                       />
@@ -678,7 +678,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* <FormField
                                 control={form.control}
                                 name="dob"
@@ -732,7 +732,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
 
                     {/* <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Age"
                         {...field}
                       />
@@ -789,7 +789,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Place of Birth"
                         {...field}
                       />
@@ -800,7 +800,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="citizenship"
@@ -811,7 +811,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Citizenship"
                         {...field}
                       />
@@ -830,7 +830,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Current Club"
                         {...field}
                       />
@@ -841,7 +841,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="league"
@@ -852,7 +852,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Example : MLS Next"
                         {...field}
                       />
@@ -1017,7 +1017,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="foot"
@@ -1139,18 +1139,18 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
                 control={form.control}
                 name="agent"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="md:col-span-1">
                     <FormLabel className="text-base font-normal leading-[150%] text-[#131313]">
                       Agent/Agency Name
                     </FormLabel>
                     <FormControl>
                       <Input
-                        className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                        className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                         placeholder="Enter Agent"
                         {...field}
                       />
@@ -1163,7 +1163,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                 control={form.control}
                 name="socialMedia"
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="md:col-span-2">
                     <FormLabel className="text-base font-normal text-[#131313]">
                       Social Media
                     </FormLabel>
@@ -1172,7 +1172,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                       {field.value?.map((item, index) => (
                         <div
                           key={index}
-                          className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-4 items-center"
+                          className="grid grid-cols-1 md:grid-cols-[1fr_2fr_auto] gap-3 items-center"
                         >
                           {/* Social Media Name */}
                           <Select
@@ -1213,7 +1213,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                               };
                               field.onChange(updated);
                             }}
-                            className="h-[47px] border border-[#645949] rounded-[8px]"
+                            className="h-[47px] border border-[#645949] rounded-[8px] placeholder:text-[#645949]"
                           />
 
                           {/* DELETE BUTTON */}
@@ -1301,7 +1301,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
 
             {/* Conditional Education Fields */}
             {inSchoolOrCollege === "yes" && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="md:col-span-2">
                   <FormField
                     control={form.control}
@@ -1393,7 +1393,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {inSchoolOrCollege === "yes" && (
                 <FormField
                   control={form.control}
@@ -1405,7 +1405,7 @@ const PersonalInformationForm: React.FC<PersonalInformationFormProps> = ({
                       </FormLabel>
                       <FormControl>
                         <Input
-                          className="w-full h-[47px]  border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
+                          className="w-full h-[47px] border border-[#645949] rounded-[8px] text-[#131313] placeholder:text-[#929292] text-sm font-normal leading-[150%]"
                           placeholder="Example: College - St Thomas"
                           {...field}
                         />

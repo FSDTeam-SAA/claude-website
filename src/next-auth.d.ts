@@ -13,6 +13,7 @@ declare module "next-auth" {
       profileImage?: string | null
       accessToken: string
       provider: string
+      isEmailVerified?: boolean
     } & DefaultSession["user"]
   }
 
@@ -25,6 +26,7 @@ declare module "next-auth" {
     profileImage?: string | null
     accessToken: string
     provider: string
+    isEmailVerified?: boolean
   }
 }
 
@@ -38,5 +40,6 @@ declare module "next-auth/jwt" {
     profileImage?: string | null
     accessToken: string
     provider: string
+    isEmailVerified?: boolean
   }
 }

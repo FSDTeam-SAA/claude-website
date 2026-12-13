@@ -157,7 +157,7 @@ const ProfileContainer = () => {
       translate="no"
       data-google-translate-ignore="true"
     >
-      <div className="container grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 lg:gap-14">
+      <div className="container grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-6 lg:gap-8">
         <div className="md:col-span-1 border border-[#E7E7E7] rounded-[16px] p-6">
           <ProfilePicture
             user={user}

@@ -19,7 +19,7 @@ import { useState } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { getSession, signIn } from "next-auth/react";
+import { getSession, signIn, signOut } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import GoogleLoginButton from "@/components/modals/google-login-button";
@@ -45,6 +45,7 @@ const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const queryClient = useQueryClient();
   const [isResending, setIsResending] = useState(false);
+  const [showResendVerification, setShowResendVerification] = useState(false);
   const searchParams = useSearchParams();
 
   const authError = searchParams.get("error");
@@ -109,6 +110,13 @@ const LoginForm = () => {
       }
 
       const currentSession = await getSession();
+      if (currentSession?.user?.isEmailVerified === false) {
+        await signOut({ redirect: false });
+        setShowResendVerification(true);
+        toast.error("Please verify your email before signing in.");
+        return;
+      }
+
       const token = currentSession?.user?.accessToken;
       if (!token) {
         throw new Error("Unable to verify your profile. Please try again.");
@@ -285,15 +293,17 @@ const LoginForm = () => {
               </Button>
             </div>
 
-            <Button
-              type="button"
-              variant="link"
-              disabled={isResending || isLoading}
-              onClick={resendVerification}
-              className="w-full"
-            >
-              {isResending ? "Sending..." : "Resend verification email"}
-            </Button>
+            {showResendVerification && (
+              <Button
+                type="button"
+                variant="link"
+                disabled={isResending || isLoading}
+                onClick={resendVerification}
+                className="w-full"
+              >
+                {isResending ? "Sending..." : "Resend verification email"}
+              </Button>
+            )}
 
             <div className="w-full flex items-center gap-2">
               <span className="hidden md:block w-1/3 border-b border-[#6C6C6C]" />

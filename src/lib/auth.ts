@@ -48,6 +48,7 @@ export function createAuthOptions(): NextAuthOptions {
               profileImage: user.profileImage,
               accessToken,
               provider: "credentials",
+              isEmailVerified: user.emailVerified,
             };
           } catch (error) {
             console.error("Authentication error:", error);
@@ -84,6 +85,7 @@ export function createAuthOptions(): NextAuthOptions {
           token.profileImage = user.profileImage;
           token.accessToken = user.accessToken;
           token.provider = account?.provider || user.provider || "credentials";
+          token.isEmailVerified = user.isEmailVerified;
         }
         return token;
       },
@@ -98,6 +100,7 @@ export function createAuthOptions(): NextAuthOptions {
           profileImage: token.profileImage,
           accessToken: token.accessToken,
           provider: token.provider,
+          isEmailVerified: token.isEmailVerified,
         };
         return session;
       },
@@ -135,6 +138,7 @@ export function createAuthOptions(): NextAuthOptions {
             user.role = data.data.user.role;
             user.profileImage = data.data.user.profileImage;
             user.accessToken = data.data.accessToken;
+            user.isEmailVerified = data.data.user.emailVerified;
 
             return true;
           } catch (error) {
